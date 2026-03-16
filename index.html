@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para Você ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff8fb1,#ff4d6d);
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+h1{
+font-family:'Great Vibes',cursive;
+font-size:70px;
+margin-bottom:10px;
+animation:glow 3s infinite alternate;
+}
+
+@keyframes glow{
+0%{text-shadow:0 0 10px white;}
+100%{text-shadow:0 0 25px #ff004c;}
+}
+
+.timer{
+font-size:22px;
+font-weight:600;
+margin-bottom:40px;
+background:rgba(255,255,255,0.15);
+padding:15px 25px;
+border-radius:15px;
+backdrop-filter:blur(10px);
+}
+
+.envelope{
+width:200px;
+height:130px;
+background:white;
+position:relative;
+border-radius:10px;
+cursor:pointer;
+box-shadow:0 10px 20px rgba(0,0,0,0.3);
+transition:0.4s;
+}
+
+.envelope:hover{
+transform:scale(1.05);
+}
+
+.envelope:before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+border-left:100px solid transparent;
+border-right:100px solid transparent;
+border-top:65px solid #ff4d6d;
+border-radius:10px;
+}
+
+.envelope span{
+position:absolute;
+bottom:10px;
+left:0;
+right:0;
+font-size:30px;
+}
+
+.letter{
+display:none;
+max-width:600px;
+margin-top:30px;
+background:white;
+color:#444;
+padding:30px;
+border-radius:15px;
+line-height:1.8;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+animation:fade 1s;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+.final{
+margin-top:40px;
+font-size:35px;
+font-weight:700;
+color:white;
+}
+
+.bigheart{
+font-size:90px;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.2);}
+100%{transform:scale(1);}
+}
+
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:20px;
+animation:float 10s linear infinite;
+opacity:0.7;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-110vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Para Você 💖</h1>
+
+<div class="timer">
+Eu te amo há:<br>
+<span id="timer"></span>
+</div>
+
+<div class="envelope" onclick="openLetter()">
+<span>💌</span>
+</div>
+
+<div class="letter" id="letter">
+
+Então… talvez você nunca tenha recebido um site feito especialmente para você.<br><br>
+
+Mas eu quis fazer algo diferente, algo que ficasse guardado para sempre.<br><br>
+
+Eu só quero que você nunca se esqueça de uma coisa:<br>
+<b>eu te amo muito.</b><br><br>
+
+Desde que você apareceu na minha vida, tudo mudou.<br>
+Meus pensamentos sempre acabam voltando para você.<br>
+Quando eu acordo, quando estou fazendo qualquer coisa…<br>
+e até quando estou tentando dormir, você aparece nos meus pensamentos.<br><br>
+
+Eu sei que a gente ainda não se encontrou pessoalmente,<br>
+mas estou fazendo de tudo para que esse dia chegue logo.<br><br>
+
+Porque a verdade é que o que eu sinto por você é algo enorme,<br>
+algo que cresce um pouco mais todos os dias.<br><br>
+
+Meu amor por você parece não ter limite.<br>
+É como se fosse infinito.<br><br>
+
+Então sempre que você sentir saudade de mim,<br>
+ou estiver triste, ou precisar de um sorriso…<br><br>
+
+volte aqui nesse site.<br><br>
+
+E lembre-se que em algum lugar do mundo existe alguém<br>
+que pensa em você, se importa com você<br>
+e que <b>te ama de corpo e alma.</b> ❤️
+
+</div>
+
+<div class="final">
+EU TE AMO ❤️
+<div class="bigheart">❤️</div>
+</div>
+
+<script>
+
+function openLetter(){
+document.getElementById("letter").style.display="block";
+}
+
+const startDate = new Date("2026-03-14T22:33:00");
+
+function updateTimer(){
+
+const now = new Date();
+const diff = now - startDate;
+
+const days = Math.floor(diff/(1000*60*60*24));
+const hours = Math.floor((diff/(1000*60*60))%24);
+const minutes = Math.floor((diff/(1000*60))%60);
+const seconds = Math.floor((diff/1000)%60);
+
+document.getElementById("timer").innerHTML =
+days+" dias "+hours+" horas "+minutes+" minutos "+seconds+" segundos ❤️";
+
+}
+
+setInterval(updateTimer,1000);
+updateTimer();
+
+function createHeart(){
+
+const heart=document.createElement("div");
+heart.classList.add("heart");
+
+heart.innerHTML=Math.random()>0.5?"❤️":"🤍";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+10)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove()},10000);
+
+}
+
+setInterval(createHeart,700);
+
+</script>
+
+</body>
+</html>
